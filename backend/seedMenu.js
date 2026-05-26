@@ -41,7 +41,11 @@ const menuItems = [
 ];
 
 async function seed() {
-  await mongoose.connect(process.env.MONGO_URI);
+  const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/munchmate';
+  if (!process.env.MONGO_URI) {
+    console.warn('MONGO_URI not set, using fallback local MongoDB URI.');
+  }
+  await mongoose.connect(mongoUri);
   await MenuItem.deleteMany({});
   await MenuItem.insertMany(menuItems);
   console.log(`✅ Seeded ${menuItems.length} menu items`);

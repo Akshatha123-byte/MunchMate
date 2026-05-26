@@ -29,9 +29,13 @@ Download from: https://www.mongodb.com/try/download/community
 ```bash
 cd munchmate/backend
 npm install
+copy .env.example .env   # Windows
+# or use `cp .env.example .env` on macOS/Linux
 node seedMenu.js      # Seeds 20 menu items + creates admin user
 npm run dev           # Starts server on http://localhost:5000
 ```
+
+If you need a different MongoDB URI, update `backend/.env` with your own `MONGO_URI` and `JWT_SECRET` values.
 
 ### 3. Open App
 Visit: **http://localhost:5000**
